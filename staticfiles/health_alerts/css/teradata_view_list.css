@@ -1,0 +1,104 @@
+/* General Body Styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa; /* Light background for readability */
+    margin: 0;
+    padding: 0;
+}
+
+/* Container for Table */
+.container {
+    width: 80%;
+    margin: 0 auto;
+    padding-top: 30px;
+}
+
+/* Heading Styling */
+h1 {
+    color: #0014DB !important; /* SLB blue color */
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+/* Layout for Two Columns */
+.row {
+    display: flex;
+    justify-content: space-between;
+}
+
+.column {
+    width: 48%; /* Each column takes up 48% of the space, leaving space between them */
+}
+
+/* Table Styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+/* Table Header Styling */
+thead {
+    position: sticky;
+    top: 0;
+    background-color: #0014DB !important; /* SLB-specific color for header */
+    color: white !important; /* Make text white for visibility */
+    z-index: 10; /* Ensure header stays on top of the content */
+}
+
+/* Table Headers and Content Styling */
+th, td {
+    padding: 12px 15px;
+    border: 1px solid #dee2e6;
+    text-align: center;
+    white-space: normal; /* Allow text to wrap instead of overflowing */
+    word-wrap: break-word;
+    overflow: hidden;
+    color : White;
+}
+
+/* Color the first column (index 0) content with SLB blue */
+td:first-child {
+    color: #0014DB !important; /* SLB blue for first column */
+}
+
+/* Row Hover Effect */
+tbody tr:hover {
+    background-color: #d6e9ff;
+}
+
+/* Zebra striping for readability */
+tbody tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+/* No data available row styling */
+tbody tr td {
+    text-align: center;
+}
+
+/* Table Link Styling */
+table a {
+    color: #0014DB;
+    text-decoration: none;
+}
+
+table a:hover {
+    text-decoration: underline;
+}
+
+/* Scrollbar styling for the table container */
+.container::-webkit-scrollbar {
+    height: 10px;
+    width: 10px;
+}
+
+.container::-webkit-scrollbar-thumb {
+    background: #6c757d;
+    border-radius: 5px;
+}
+
+.container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}

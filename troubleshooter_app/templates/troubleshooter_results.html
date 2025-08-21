@@ -1,0 +1,89 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+  }
+  .navbar {
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+  .content-container {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 50px;
+    margin-bottom: 50px;
+  }
+  .navbar-brand img {
+    height: 75px !important;
+  }
+</style>
+<nav class="navbar navbar-expand-lg" style="background-color: #0014db">
+  <div
+    class="container-fluid d-flex justify-content-between align-items-center"
+  >
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img
+        src="{% static 'slb_logo.png' %}"
+        alt="Company Logo"
+        class="me-2"
+        style="height: 60px; object-fit: contain"
+      />
+    </a>
+    <h1
+      class="navbar-brand mb-0 h3 text-white flex-grow-1 text-center"
+      style="font-weight: bold"
+    >
+      RP Troubleshooting Results
+    </h1>
+    <div style="width: 150px"></div>
+  </div>
+</nav>
+
+<div class="row">
+  <div class="col-md-12">
+    <a
+      href="{% url 'troubleshooter_app:troubleshooter' %}"
+      class="btn btn-lg mb-4 mt-4"
+      style="
+        background-color: #0014db;
+        border-color: #0014db;
+        color: white;
+        margin-left: 20px;
+      "
+    >
+      Go Back to Form
+    </a>
+
+    {% for message in messages %}
+    <div class="alert alert-info enlarged-text bold-blue mt-4" role="alert">
+      {{ message }}
+    </div>
+    {% endfor %} {% if partition_id %}
+    <h3 class="mt-4 enlarged-text bold-blue"style="padding-left:20px">
+      The partition_id associated with your chosen criteria is {{partition_id}}
+    </h3>
+    <hr />
+    {% endif %} {% if root_cause_table_html %}
+    <h3 class="mt-4 enlarged-text"style="margin-left:20px">
+      Root Cause Analysis (<span class="red-dot">🔴</span> Only)
+    </h3>
+    <div class="table-responsive">{{ root_cause_table_html|safe }}</div>
+    {% else %}
+    <p class="mt-4 enlarged-text"style="padding-left:20px">
+      No alerts detected for this failure or no data available for the selected
+      criteria.
+    </p>
+    {% endif %} {% if graph_html %}
+    <h3 class="mt-4 enlarged-text bold-blue"style="margin-left: 20px">
+      Graph Visualization
+    </h3>
+    <div class="graph-container">{{ graph_html|safe }}</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

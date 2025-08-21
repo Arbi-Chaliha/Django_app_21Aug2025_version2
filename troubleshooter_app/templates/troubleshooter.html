@@ -1,0 +1,200 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}troubleshooter-bg{% endblock %}
+
+{% block extra_head %}
+<style>
+  
+    body.troubleshooter-bg {
+        background-image: url("{% static 'PDS_BG.png' %}");
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-attachment: fixed;
+    }
+    .navbar {
+        padding-top: 2px;
+        padding-bottom: 2px;
+    }
+    .content-container {
+        flex-grow: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 50px;
+        margin-bottom: 50px;
+    }
+    .navbar-brand img {
+        height: 75px !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<nav class="navbar navbar-expand-lg" style="background-color: #0014db;">
+    <div class="container-fluid d-flex justify-content-between align-items-center">
+        <a class="navbar-brand d-flex align-items-center" href="#">
+            <img src="{% static 'slb_logo.png' %}"
+                 alt="Company Logo"
+                 class="me-2"
+                 style="height: 60px; object-fit: contain;">
+        </a>
+        <h1 class="navbar-brand mb-0 h3 text-white flex-grow-1 text-center" style="font-weight: bold;">
+            RP Troubleshooting Interface
+        </h1>
+        <div style="width: 150px;"></div>
+    </div>
+</nav>
+
+{% for message in messages %}
+    <div class="alert alert-info enlarged-text bold-blue" role="alert">
+        {{ message }}
+    </div>
+{% endfor %}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg p-4 rounded-3 border-0">
+                <div class="card-body">
+                    <form method="post" id="troubleshooter-form">
+                        {% csrf_token %}
+                            <div class="mb-3">
+                            <label for="table_selectbox" class="form-label enlarged-text"><strong>Select the tool<strong></label>
+                            <select name="table_selectbox" id="table_selectbox" class="form-select">
+                                <option value="ORA">ORA</option>
+                                <option value="XL-Rock">XL-Rock</option>
+                                <option value="Quantageo">Quantageo</option>
+                                <option value="MDT">MDT</option>
+                                <option value="USIT">USIT</option>
+                            </select>
+                            <div id="no-data-message" class="text-danger mt-2" style="display: none;">No data available for now</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="failure_selectbox" class="form-label enlarged-text"><b>On which failure do you want to start?<b></label>
+                            <select name="failure_selectbox" id="failure_selectbox" class="form-select">
+                                {% for failure in failure_list %}
+                                    <option value="{{ failure }}" {% if failure == request.POST.failure_selectbox %}selected{% endif %}>{{ failure }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+        
+                    
+
+                        <div id="ora-specific-fields">
+                            <div class="mb-3">
+                                <label for="{{ form.serial_number.id_for_label }}" class="form-label enlarged-text">{{ form.serial_number.label }}</label>
+                                {{ form.serial_number }}
+                            </div>
+                
+                            <div class="mb-3">
+                                <label for="{{ form.job_number.id_for_label }}" class="form-label enlarged-text">{{ form.job_number.label }}</label>
+                                {{ form.job_number }}
+                            </div>
+                
+                            <div class="mb-3">
+                                <label for="{{ form.job_start.id_for_label }}" class="form-label enlarged-text">{{ form.job_start.label }}</label>
+                                {{ form.job_start }}
+                            </div>
+                        </div>
+        
+                        <div class="d-flex justify-content-center">
+                            <button type="submit" class="btn enlarged-text" style="background-color: #0014db; border-color: #0014db; color: white;">Analyze</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const serialNumberSelect = document.getElementById('id_serial_number');
+        const jobNumberSelect = document.getElementById('id_job_number');
+        const jobStartSelect = document.getElementById('id_job_start');
+        const tableSelect = document.getElementById('table_selectbox');
+        const oraSpecificFields = document.getElementById('ora-specific-fields');
+        const noDataMessage = document.getElementById('no-data-message');
+        
+        
+        const apiBaseUrl = '/troubleshooter_app/api/';
+
+        function fetchAndPopulate(url, targetSelect, defaultText) {
+            fetch(url)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    targetSelect.innerHTML = '';
+                    let defaultOption = document.createElement('option');
+                    defaultOption.value = '';
+                    defaultOption.text = defaultText;
+                    targetSelect.add(defaultOption);
+                    
+                    const choices = Object.values(data)[0];
+                    choices.forEach(choice => {
+                        let option = document.createElement('option');
+                        option.value = choice;
+                        option.text = choice;
+                        targetSelect.add(option);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error fetching choices:', error);
+                    targetSelect.innerHTML = '';
+                    let errorOption = document.createElement('option');
+                    errorOption.value = '';
+                    errorOption.text = 'Error loading data';
+                    targetSelect.add(errorOption);
+                });
+        }
+
+       
+        fetchAndPopulate(apiBaseUrl + 'serial_numbers/', serialNumberSelect, 'Select serial number...');
+
+      
+        tableSelect.addEventListener('change', function() {
+            const selectedTable = this.value;
+            if (selectedTable !== 'ORA') {
+                noDataMessage.style.display = 'block';
+                oraSpecificFields.style.display = 'none';
+            } else {
+                noDataMessage.style.display = 'none';
+                oraSpecificFields.style.display = 'block'; 
+                
+                fetchAndPopulate(apiBaseUrl + 'serial_numbers/', serialNumberSelect, 'Select serial number...');
+            }
+        });
+
+        serialNumberSelect.addEventListener('change', function() {
+            const selectedSerialNumber = this.value;
+            if (selectedSerialNumber) {
+                fetchAndPopulate(apiBaseUrl + 'job_numbers/' + selectedSerialNumber + '/', jobNumberSelect, 'Select job number...');
+            } else {
+                jobNumberSelect.innerHTML = '<option value="">Select job number...</option>';
+            }
+            jobStartSelect.innerHTML = '<option value="">Select start job...</option>';
+        });
+
+        jobNumberSelect.addEventListener('change', function() {
+            const selectedSerialNumber = serialNumberSelect.value;
+            const selectedJobNumber = this.value;
+            if (selectedJobNumber) {
+                fetchAndPopulate(apiBaseUrl + 'job_starts/' + selectedSerialNumber + '/' + selectedJobNumber + '/', jobStartSelect, 'Select start job...');
+            } else {
+                jobStartSelect.innerHTML = '<option value="">Select start job...</option>';
+            }
+        });
+    });
+</script>
+<footer class="d-flex justify-content-end text-white" style="background-color: #0014db; padding: 10px 20px; margin-top: auto; font-weight: bold;">
+    <span>MVP Version 1</span>
+</footer>
+{% endblock %}

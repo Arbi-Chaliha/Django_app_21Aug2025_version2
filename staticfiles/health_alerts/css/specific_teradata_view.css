@@ -1,0 +1,102 @@
+/* General Body Styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa; /* Light background for readability */
+    margin: 0;
+    padding: 0;
+}
+
+/* Container for table */
+.table-container {
+    width: 100%;
+    height: calc(100vh - 100px); /* Uses the full viewport height minus some margin */
+    overflow: auto;
+    border: 1px solid #dee2e6;
+}
+
+/* Table Styling */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto; /* Allows columns to resize dynamically */
+}
+
+/* Sticky Table Header Styling */
+.table thead {
+    position: sticky;
+    top: 0;
+    background-color: #0014DB !important; /* SLB-specific color for header */
+    color: white !important; /* White text for headers */
+    z-index: 20; /* Ensure header stays on top of the content */
+}
+
+/* Table Headers */
+.table thead th {
+    color: white !important; /* Ensures header row remains white */
+}
+
+/* Table Headers and Content Styling */
+.table th,
+.table td {
+    min-width: 120px; /* Minimum width to prevent text from being squeezed */
+    padding: 10px 15px;
+    border: 1px solid #dee2e6;
+    text-align: left;
+    white-space: normal; /* Allow text to wrap instead of overflowing */
+    word-wrap: break-word;
+    overflow: hidden;
+}
+
+/* Table Data Styling */
+.table tbody td {
+    color: #0014DB !important; /* SLB-specific blue for table content */
+}
+
+/* Hover effect for table rows */
+.table tbody tr:hover {
+    background-color: #d6e9ff;
+}
+
+/* Zebra striping for readability */
+.table tbody tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+/* Scrollbar styling for the table container */
+.table-container::-webkit-scrollbar {
+    height: 10px;
+    width: 10px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: #6c757d;
+    border-radius: 5px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+/* Table index column */
+.table td:first-child {
+    font-weight: bold;
+    background-color: #f8f9fa;
+}
+
+/* Heading Styles */
+h1 {
+    color: #0014DB !important; /* SLB blue color for heading */
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+/* Link Styling in Table */
+.table a {
+    color: #0014DB;
+    text-decoration: none;
+}
+
+.table a:hover {
+    text-decoration: underline;
+}
